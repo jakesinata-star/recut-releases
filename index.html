@@ -74,44 +74,22 @@
         .meta span { display: inline-flex; align-items: center; gap: 14px; }
         .meta span + span::before { content: "·"; color: var(--text-3); }
 
-        .stage { position: relative; aspect-ratio: 4 / 3.4; }
-        .sheet {
-            position: absolute; border-radius: var(--radius);
-            background: var(--surface);
-            border: 1px solid var(--line);
+        .pain { display: flex; flex-direction: column; gap: 16px; }
+        .pain-title { font-size: 26px; font-weight: 600; letter-spacing: -0.3px; margin: 0; }
+        .pain-sub { font-size: 15px; line-height: 1.55; color: var(--text-2); margin: 0; max-width: 52ch; }
+        .pain-sub b { color: var(--text); font-weight: 600; }
+        .pain-media {
+            position: relative; border-radius: var(--radius); overflow: hidden;
+            border: 1px solid var(--line); background: var(--surface);
         }
-        .sheet-3 { inset: 36px 0 0 36px; }
-        .sheet-2 { inset: 18px 18px 18px 18px; background: var(--raised); }
-        .sheet-1 { inset: 0 36px 36px 0; background: var(--ink); overflow: hidden; }
-        .checker {
-            position: absolute; inset: 0;
-            background-image:
-                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%),
-                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
-            background-color: var(--checker-b);
-            opacity: .35;
+        .pain-media img { display: block; width: 100%; height: auto; }
+        .pain-media .stamp {
+            position: absolute; top: 12px; left: 12px;
+            font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+            color: var(--text-2); background: rgba(19, 21, 29, 0.82);
+            border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px;
+            backdrop-filter: blur(4px);
         }
-        .figure { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-        .figure svg { width: 72%; height: 72%; }
-        .tag {
-            position: absolute;
-            font-family: ui-monospace, Consolas, monospace;
-            font-size: 11px; color: var(--text-2);
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            padding: 4px 8px;
-            display: flex; align-items: center; gap: 6px;
-        }
-        .tag i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-        .tag-1 { top: 14px; left: 14px; }
-        .tag-2 { top: 50px; left: 30px; }
-        .tag-3 { top: 86px; left: 46px; }
-        .corner { position: absolute; width: 18px; height: 18px; border-color: var(--text-3); border-style: solid; border-width: 0; }
-        .c-tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; }
-        .c-br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; }
 
         .showcase { margin-top: 104px; }
         .showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
@@ -132,7 +110,7 @@
         @media (max-width: 860px) {
             .hero { grid-template-columns: 1fr; gap: 48px; }
             h1 { font-size: 32px; }
-            .stage { max-width: 420px; }
+            .pain-media { max-width: 420px; }
             main { padding: 24px 0 48px; }
             .wrap { padding: 0 20px; }
             .clips { grid-template-columns: 1fr; }
@@ -155,7 +133,7 @@
         <div class="wrap hero">
             <div class="copy">
                 <div class="eyebrow">Recorte em camadas · Windows</div>
-                <h1>O jeito mais prático para recortar seus personagens</h1>
+                <h1>Separe braço, cabeça e cabelo em camadas, com fundo transparente</h1>
                 <p class="sub">O ReCut recorta personagens de anime e entrega cada parte pronta em PNG transparente. Funciona com qualquer editor de vídeo.</p>
                 <div class="actions">
                     <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
@@ -168,7 +146,7 @@
                     </a>
                     <a href="https://calendly.com/jackcabu/30min" target="_blank" rel="noopener" class="btn btn-quiet">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        Agendar horário para aprensentação.(20-30min)
+                        Ver ao vivo (30 min)
                     </a>
                 </div>
                 <div class="meta">
@@ -179,26 +157,12 @@
                 </div>
             </div>
 
-            <div class="stage" aria-hidden="true">
-                <div class="sheet sheet-3"></div>
-                <div class="sheet sheet-2"></div>
-                <div class="sheet sheet-1">
-                    <div class="checker"></div>
-                    <div class="figure">
-                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <g>
-                                <path d="M62 150 Q58 118 78 104 L78 150 Z" fill="#5b63e6" opacity="0.9"/>
-                                <circle cx="100" cy="86" r="34" fill="#f1f0f7"/>
-                                <path d="M66 80 Q70 44 104 46 Q136 48 136 82 Q128 62 108 60 Q84 58 66 80 Z" fill="#aaa4c4"/>
-                                <path d="M66 80 Q60 96 68 106 Q64 84 76 72 Z" fill="#aaa4c4"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <span class="tag tag-1"><i style="background:#5b63e6"></i>braço</span>
-                    <span class="tag tag-2"><i style="background:#f1f0f7"></i>cabeça</span>
-                    <span class="tag tag-3"><i style="background:#aaa4c4"></i>cabelo</span>
-                    <div class="corner c-tl"></div>
-                    <div class="corner c-br"></div>
+            <div class="pain">
+                <h2 class="pain-title">Nunca mais passe por isso</h2>
+                <p class="pain-sub">Recortar personagem à mão, parte por parte, pode levar <b>horas por clipe</b> — e o resultado ainda sai com contorno ruim. O ReCut separa braço, cabeça e cabelo em segundos.</p>
+                <div class="pain-media">
+                    <img src="media/processo-manual.gif" alt="Animação do processo manual de recorte: lento e demorado" width="480" height="480">
+                    <span class="stamp">recorte manual · sem ReCut</span>
                 </div>
             </div>
         </div>
