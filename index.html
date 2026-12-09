@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ReCut - recorte de personagens em camadas</title>
+    <link rel="icon" type="image/png" href="media/recut-logo-256.png">
     <style>
         :root {
             --ink: #13151d;
@@ -40,7 +41,7 @@
         .nav-link { color: var(--text-2); text-decoration: none; font-size: 14px; transition: color .15s ease; }
         .nav-link:hover { color: var(--text); }
 
-        main { flex: 1; display: flex; align-items: center; padding: 40px 0 72px; }
+        main { flex: 1; padding: 40px 0 72px; }
         .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; width: 100%; }
 
         .eyebrow {
@@ -110,6 +111,17 @@
         .c-tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; }
         .c-br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; }
 
+        .showcase { margin-top: 104px; }
+        .showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+        .showcase h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.3px; margin: 0; }
+        .showcase-head span { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-3); }
+        .clips { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+        .clip { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+        .clip img { display: block; width: 100%; height: auto; }
+        .clip figcaption { padding: 14px 18px; font-size: 14px; color: var(--text-2); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+        .clip figcaption b { color: var(--text); font-weight: 600; }
+        .clip .num { font-family: ui-monospace, Consolas, monospace; color: var(--text-3); font-size: 12px; white-space: nowrap; }
+
         footer { padding: 28px 0 36px; border-top: 1px solid var(--line); }
         .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
         .foot a { color: var(--text-3); text-decoration: none; }
@@ -121,6 +133,8 @@
             .stage { max-width: 420px; }
             main { padding: 24px 0 48px; }
             .wrap { padding: 0 20px; }
+            .clips { grid-template-columns: 1fr; }
+            .showcase { margin-top: 72px; }
         }
     </style>
 </head>
@@ -128,14 +142,7 @@
     <header>
         <div class="wrap nav">
             <a class="brand" href="#">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ReCut">
-                    <rect width="512" height="512" rx="96" fill="#13151d"/>
-                    <g fill="none" stroke="#f4f5f8" stroke-width="44" stroke-linejoin="round" stroke-linecap="round">
-                        <path d="M84 148H364V428"/>
-                        <path d="M148 84V364H428"/>
-                    </g>
-                    <path d="M212 348V164H284a52 52 0 0 1 0 104H212M290 268L332 348" fill="none" stroke="#f4f5f8" stroke-width="52" stroke-linejoin="miter" stroke-linecap="butt"/>
-                </svg>
+                <img src="media/recut-logo-256.png" alt="Logo do ReCut" width="34" height="34">
                 <span>ReCut</span>
             </a>
             <a class="nav-link" href="https://calendly.com/jackcabu/30min" target="_blank" rel="noopener">Agendar apresentação</a>
@@ -189,6 +196,23 @@
                 </div>
             </div>
         </div>
+
+        <section class="wrap showcase" aria-label="Demonstrações do ReCut">
+            <div class="showcase-head">
+                <h2>Veja o programa em ação</h2>
+                <span>demo · gifs</span>
+            </div>
+            <div class="clips">
+                <figure class="clip">
+                    <img src="media/recut-remocao.gif" alt="Demo do ReCut: remoção rápida do personagem, pronta para edição" width="720" height="626" loading="lazy">
+                    <figcaption><b>Recorte rápido, pronto pra edição</b><span class="num">01</span></figcaption>
+                </figure>
+                <figure class="clip">
+                    <img src="media/recut-upscale.gif" alt="Demo do ReCut: imagem de entrada em baixa resolução tratada antes do recorte" width="440" height="311" loading="lazy">
+                    <figcaption><b>Entrada em baixa resolução</b><span class="num">02</span></figcaption>
+                </figure>
+            </div>
+        </section>
     </main>
 
     <footer>
