@@ -108,7 +108,13 @@
         h1 .hl { border-bottom: 3px dashed var(--accent); padding-bottom: 1px; }
         .sub { font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: 52ch; margin: 0 0 32px; }
 
-        .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+        .actions {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 10px; margin: 0 auto 18px;
+        }
+        .actions .btn-primary { padding: 18px 44px; font-size: 17px; border-radius: 12px; }
+        .actions .btn-quiet { padding: 9px 16px; font-size: 13px; border-radius: 8px; gap: 8px; }
+        .actions .btn-quiet svg { width: 13px; height: 13px; }
         .btn {
             display: inline-flex; align-items: center; gap: 10px;
             padding: 14px 24px; font-size: 15px; font-weight: 600; font-family: var(--sans);
