@@ -81,6 +81,13 @@
             transition: border-color .15s ease, background-color .15s ease;
         }
         .nav-cta:hover { border-color: var(--text-3); background: var(--surface); }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .nav-buy {
+            font-size: 14px; font-weight: 600; color: #fff; text-decoration: none;
+            background: var(--accent); border-radius: 8px; padding: 8px 14px;
+            transition: background-color .15s ease;
+        }
+        .nav-buy:hover { background: #4f57dd; }
 
         main { flex: 1; padding: 64px 0 24px; }
 
@@ -234,6 +241,8 @@
         .price-side { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
         .price-card .btn-primary { padding: 15px 28px; }
         .price-note { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+        .price-demo { font-size: 12.5px; color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; }
+        .price-demo:hover { color: var(--text-2); }
 
         /* ---- faq ---- */
         .faq { margin-top: 120px; max-width: 800px; }
@@ -312,7 +321,10 @@
                     <a class="nav-link" href="#preco">Preço</a>
                     <a class="nav-link" href="#faq">Perguntas</a>
                 </div>
-                <a class="nav-cta" href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe">Baixar demo</a>
+                <div class="nav-actions">
+                    <a class="nav-cta" href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe">Baixar demo</a>
+                    <a class="nav-buy" href="https://pay.kiwify.com.br/noFL1ZA">Comprar</a>
+                </div>
             </div>
         </div>
     </header>
@@ -325,13 +337,13 @@
                 <h1>Corte anime em <span class="hl">camadas</span>. Em minutos, não em horas.</h1>
                 <p class="sub">O ReCut separa braço, cabeça e cabelo do personagem e entrega cada parte em PNG transparente, pronta para animar no After Effects, Premiere, CapCut ou qualquer editor.</p>
                 <div class="actions">
-                    <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
+                    <a href="https://pay.kiwify.com.br/noFL1ZA" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        Comprar licença · R$ 79,90
+                    </a>
+                    <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-quiet">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         Baixar demo grátis
-                    </a>
-                    <a href="https://calendly.com/jackcabu/30min" target="_blank" rel="noopener" class="btn btn-quiet">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        Ver ao vivo (30 min)
                     </a>
                 </div>
                 <div class="price-line"><b>R$ 79,90</b> licença vitalícia · 5 recortes grátis na demo</div>
@@ -442,11 +454,12 @@
                     <div class="price-big"><strong>R$ 79,90</strong><span>à vista · garantia de 7 dias</span></div>
                 </div>
                 <div class="price-side">
-                    <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        Testar a demo grátis
+                    <a href="https://pay.kiwify.com.br/noFL1ZA" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        Comprar agora
                     </a>
                     <span class="price-note">ativação na hora · 1 chave = 1 PC</span>
+                    <a class="price-demo" href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe">ou baixe a demo grátis</a>
                 </div>
             </div>
         </section>
