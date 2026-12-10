@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+    (function () {
+        try {
+            if (sessionStorage.getItem('recut-lang')) return;
+            var l = (navigator.language || navigator.userLanguage || '').toLowerCase();
+            if (l.indexOf('pt') !== 0) location.replace('en/');
+        } catch (e) {}
+    })();
+    </script>
     <title>ReCut · recorte de personagens de anime em camadas</title>
     <meta name="description" content="O ReCut separa braço, cabeça e cabelo do personagem de anime em PNG transparente, pronto para animar no After Effects, Premiere, CapCut ou qualquer editor.">
     <meta name="theme-color" content="#12141b">
@@ -333,6 +342,7 @@
                     <a class="nav-link" href="#demo">Demo</a>
                     <a class="nav-link" href="#preco">Preço</a>
                     <a class="nav-link" href="#faq">Perguntas</a>
+                    <a class="nav-link" href="en/" onclick="try{sessionStorage.setItem('recut-lang','en')}catch(e){}">EN</a>
                 </div>
                 <div class="nav-actions">
                     <a class="nav-cta" href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe">Baixar demo</a>
