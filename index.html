@@ -231,6 +231,42 @@
       border-bottom: 1px solid rgba(255,255,255,0.03);
     }
 
+    .product-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) { .demo-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+    .demo-item {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #050505;
+    }
+
+    .demo-info { padding: 20px; }
+    .demo-info h4 { font-size: 15px; font-weight: 500; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .demo-info p { color: var(--text-sec); font-size: 14px; line-height: 1.7; }
+
     .section { padding: 80px 32px; }
     .section-head { text-align: left; margin-bottom: 48px; max-width: 640px; }
     .section-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 400; letter-spacing: -0.01em; margin-bottom: 12px; }
@@ -323,21 +359,10 @@
           </div>
         </div>
         <div class="product-frame" aria-label="Pré-visualização do ReCut">
-          <div class="frame-glass"></div>
-          <div class="frame-header">
-            <div class="frame-dots">
-              <div class="dot red"></div>
-              <div class="dot yellow"></div>
-              <div class="dot green"></div>
-            </div>
-            <div class="frame-title">ReCut · recorte em camadas</div>
-          </div>
-          <div class="frame-body">
-            <div class="layer layer-bg"><div class="placeholder">Fundo original</div></div>
-            <div class="layer layer-hair"><label>Cabelo</label><div class="placeholder">Camada 1</div></div>
-            <div class="layer layer-head"><label>Cabeça</label><div class="placeholder">Camada 2</div></div>
-            <div class="layer layer-arm"><label>Braço</label><div class="placeholder">Camada 3</div></div>
-          </div>
+          <video class="product-video" autoplay muted loop playsinline poster="media/videos/recorte-01.gif">
+            <source src="media/videos/recorte-01.gif" type="image/gif">
+            Seu navegador não suporta vídeo.
+          </video>
         </div>
       </div>
     </section>
@@ -364,21 +389,39 @@
     <section id="como-funciona" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Como funciona</h2>
-          <p>Três etapas: abre a imagem, escolhe o que recortar e exporta as partes separadas.</p>
+          <h2>Veja o programa em ação</h2>
+          <p>Recorte rápido, pronto para edição. Cada parte sai separada, com fundo transparente.</p>
         </div>
-        <div class="two-col">
-          <div class="card">
-            <h3>1 · Abra a imagem</h3>
-            <p>Carregue qualquer frame do seu anime. O ReCut aceita PNG, JPG e WebP.</p>
+        <div class="demo-grid">
+          <div class="demo-item">
+            <video class="demo-video" autoplay muted loop playsinline poster="media/videos/recorte-01.gif">
+              <source src="media/videos/recorte-01.gif" type="image/gif">
+              Seu navegador não suporta vídeo.
+            </video>
+            <div class="demo-info">
+              <h4>Recorte rápido, pronto para edição</h4>
+              <p>Personagem isolado em camadas, com fundo transparente, em poucos cliques.</p>
+            </div>
           </div>
-          <div class="card">
-            <h3>2 · Recorte automático</h3>
-            <p>O programa identifica braço, cabeça e cabelo e separa cada um em sua própria camada.</p>
+          <div class="demo-item">
+            <video class="demo-video" autoplay muted loop playsinline poster="media/videos/recorte-02.gif">
+              <source src="media/videos/recorte-02.gif" type="image/gif">
+              Seu navegador não suporta vídeo.
+            </video>
+            <div class="demo-info">
+              <h4>Entrada em baixa resolução</h4>
+              <p>Mesmo imagens pequenas geram recortes limpos, sem artefatos nas bordas.</p>
+            </div>
           </div>
-          <div class="card" style="grid-column: 1 / 3;">
-            <h3>3 · Exporte em PNG transparente</h3>
-            <p>Baixe cada parte com canal alfa pronto para sobrepor na linha do tempo do After Effects, Premiere ou CapCut.</p>
+          <div class="demo-item">
+            <video class="demo-video" autoplay muted loop playsinline poster="media/videos/recorte-03.gif">
+              <source src="media/videos/recorte-03.gif" type="image/gif">
+              Seu navegador não suporta vídeo.
+            </video>
+            <div class="demo-info">
+              <h4>Camadas separadas para o After Effects</h4>
+              <p>Cabelo, cabeça e braço cada um em seu próprio PNG, prontos para a timeline.</p>
+            </div>
           </div>
         </div>
       </div>
