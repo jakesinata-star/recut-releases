@@ -3,30 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReCut - recorte de personagens em camadas para animadores</title>
+    <title>ReCut · recorte de personagens de anime em camadas</title>
     <meta name="description" content="O ReCut separa braço, cabeça e cabelo do personagem de anime em PNG transparente, pronto para animar no After Effects, Premiere, CapCut ou qualquer editor.">
+    <meta name="theme-color" content="#12141b">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jakesinata-star.github.io/recut-releases/">
+    <meta property="og:title" content="ReCut · corte anime em camadas">
+    <meta property="og:description" content="Separe braço, cabeça e cabelo em PNG transparente e anime em qualquer editor. Windows 10/11, licença vitalícia.">
+    <meta property="og:image" content="https://jakesinata-star.github.io/recut-releases/media/recut-logo-256.png">
     <link rel="icon" type="image/png" href="media/recut-logo-256.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --ink: #13151d;
-            --surface: #1d1b29;
-            --raised: #24222f;
-            --line: rgba(241, 240, 247, 0.10);
-            --line-strong: rgba(241, 240, 247, 0.18);
-            --text: #f1f0f7;
-            --text-2: #aaa4c4;
-            --text-3: #5d5873;
+            --ink: #12141b;
+            --surface: #191c26;
+            --raised: #212533;
+            --line: rgba(241, 240, 247, 0.08);
+            --line-strong: rgba(241, 240, 247, 0.16);
+            --text: #f2f1f7;
+            --text-2: #a9a6bd;
+            --text-3: #6b6880;
             --accent: #5b63e6;
+            --accent-text: #8f95f4;
+            --l-braco: #5b63e6;
+            --l-cabeca: #f1f0f7;
+            --l-cabelo: #aaa4c4;
             --checker-a: #2b2e3a;
             --checker-b: #3c4050;
             --radius: 16px;
+            --sans: "Space Grotesk", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
             --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
         }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         html, body { margin: 0; padding: 0; }
         body {
-            font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+            font-family: var(--sans);
             background: var(--ink);
             color: var(--text);
             min-height: 100vh;
@@ -34,22 +48,33 @@
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
         }
-        .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+        .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+        a:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--accent-text);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
 
         header {
             position: sticky; top: 0; z-index: 20;
-            background: rgba(19, 21, 29, 0.86);
+            background: rgba(18, 20, 27, 0.82);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--line);
         }
         .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
         .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-        .brand img { width: 32px; height: 32px; display: block; }
+        .brand img { width: 30px; height: 30px; display: block; }
         .brand span { font-size: 19px; font-weight: 600; letter-spacing: 0.2px; }
-        .nav-right { display: flex; align-items: center; gap: 26px; }
+        .nav-right { display: flex; align-items: center; gap: 28px; }
         .nav-links { display: flex; align-items: center; gap: 26px; }
-        .nav-link { color: var(--text-2); text-decoration: none; font-size: 14px; transition: color .15s ease; }
+        .nav-link { position: relative; color: var(--text-2); text-decoration: none; font-size: 14px; padding: 2px 0; }
+        .nav-link::after {
+            content: ""; position: absolute; left: 0; right: 100%; bottom: -2px;
+            height: 1px; background: var(--accent-text);
+            transition: right .18s ease;
+        }
         .nav-link:hover { color: var(--text); }
+        .nav-link:hover::after { right: 0; }
         .nav-cta {
             font-size: 14px; font-weight: 600; color: var(--text); text-decoration: none;
             border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 14px;
@@ -57,82 +82,103 @@
         }
         .nav-cta:hover { border-color: var(--text-3); background: var(--surface); }
 
-        main { flex: 1; padding: 56px 0 24px; }
+        main { flex: 1; padding: 64px 0 24px; }
 
         /* ---- hero ---- */
-        .hero { display: block; max-width: 780px; }
+        .hero { max-width: 800px; }
         .eyebrow {
             font-family: var(--mono);
             font-size: 12px; color: var(--text-3);
             display: flex; align-items: center; gap: 10px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
         .eyebrow::before {
-            content: ""; width: 10px; height: 10px;
-            border-left: 2px solid var(--accent); border-top: 2px solid var(--accent);
+            content: ""; width: 9px; height: 9px;
+            border-left: 2px solid var(--accent-text); border-top: 2px solid var(--accent-text);
         }
         h1 {
-            font-size: clamp(34px, 4.6vw, 54px);
-            line-height: 1.06; font-weight: 650; letter-spacing: -1px;
-            margin: 0 0 20px; text-wrap: balance;
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.04; font-weight: 600; letter-spacing: -1.6px;
+            margin: 0 0 22px; text-wrap: balance;
         }
-        .sub { font-size: 17px; line-height: 1.55; color: var(--text-2); max-width: 46ch; margin: 0 0 30px; }
+        h1 .hl { border-bottom: 3px dashed var(--accent); padding-bottom: 1px; }
+        .sub { font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: 52ch; margin: 0 0 32px; }
 
-        .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
         .btn {
             display: inline-flex; align-items: center; gap: 10px;
-            padding: 14px 24px; font-size: 15px; font-weight: 600;
+            padding: 14px 24px; font-size: 15px; font-weight: 600; font-family: var(--sans);
             text-decoration: none; border-radius: 10px;
-            transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+            transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
         }
         .btn:active { transform: translateY(1px); }
         .btn-primary { background: var(--accent); color: #fff; }
-        .btn-primary:hover { background: #6d74ea; }
+        .btn-primary:hover { background: #4f57dd; }
         .btn-quiet { color: var(--text-2); border: 1px solid var(--line-strong); }
         .btn-quiet:hover { color: var(--text); border-color: var(--text-3); }
         .btn svg { width: 16px; height: 16px; flex: none; }
 
         .price-line {
             display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-            font-size: 14px; color: var(--text-2); margin-bottom: 10px;
+            font-size: 14px; color: var(--text-2); margin-bottom: 12px;
         }
-        .price-line b { color: var(--text); font-size: 17px; font-weight: 650; }
-        .meta { font-size: 13px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 6px 14px; }
-        .meta span { display: inline-flex; align-items: center; gap: 14px; }
-        .meta span + span::before { content: "\00b7"; color: var(--text-3); }
+        .price-line b { color: var(--text); font-size: 17px; font-weight: 600; }
+        .meta { font-family: var(--mono); font-size: 12px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+        .meta span { display: inline-flex; align-items: center; }
+        .meta span + span::before { content: "·"; margin-right: 14px; color: var(--text-3); }
 
-        /* ---- steps strip ---- */
-        .steps { margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        /* ---- steps: timeline ruler ---- */
+        .steps { margin-top: 76px; }
         .steps ol {
-            list-style: none; margin: 0; padding: 18px 0;
-            display: flex; flex-wrap: wrap; gap: 6px 0;
-            font-size: 14px; color: var(--text-2);
+            list-style: none; margin: 0; padding: 0 0 4px;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 28px;
         }
-        .steps li { display: flex; align-items: center; }
-        .steps li + li::before {
-            content: ""; width: 26px; height: 1px; background: var(--line-strong);
-            margin: 0 14px; display: inline-block;
+        .steps li {
+            position: relative; padding: 16px 0 0;
+            border-top: 1px solid var(--line-strong);
+            font-size: 13.5px; line-height: 1.4; color: var(--text-2);
+            transition: border-color .2s ease;
         }
-        .steps b { font-family: var(--mono); font-size: 11px; color: var(--text-3); font-weight: 400; margin-right: 8px; }
+        .steps li::before {
+            content: ""; position: absolute; top: -4px; left: 0;
+            width: 7px; height: 7px; transform: rotate(45deg);
+            background: var(--ink); border: 1px solid var(--text-2);
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        .steps li:hover { border-top-color: var(--accent); }
+        .steps li:hover::before { border-color: var(--accent); background: var(--accent); }
+        .steps b { display: block; font-family: var(--mono); font-size: 11px; color: var(--text-3); font-weight: 400; margin-bottom: 6px; }
 
         /* ---- sections ---- */
-        section { scroll-margin-top: 80px; }
-        .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 112px; }
+        section { scroll-margin-top: 88px; }
+        .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 120px; }
         .feature.flip .media { order: -1; }
-        .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); margin: 0 0 12px; }
-        h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; font-weight: 650; letter-spacing: -0.5px; margin: 0 0 14px; text-wrap: balance; }
-        .feature p { font-size: 16px; line-height: 1.6; color: var(--text-2); margin: 0; max-width: 52ch; }
+        .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent-text); margin: 0 0 14px; }
+        h2 { font-size: clamp(24px, 3vw, 33px); line-height: 1.14; font-weight: 600; letter-spacing: -0.6px; margin: 0 0 16px; text-wrap: balance; }
+        .feature p { font-size: 16px; line-height: 1.65; color: var(--text-2); margin: 0; max-width: 52ch; }
 
         .media { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+        .media-bar {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 16px; border-bottom: 1px solid var(--line);
+            font-family: var(--mono); font-size: 11.5px; color: var(--text-3);
+        }
+        .media-bar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); flex: none; }
+        .media-bar .dur { margin-left: auto; }
         .media img { display: block; width: 100%; height: auto; }
         .media figcaption {
             padding: 12px 16px; font-size: 13px; color: var(--text-2);
             display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
             border-top: 1px solid var(--line);
         }
-        .media figcaption b { color: var(--text); font-weight: 600; }
-        .media .num { font-family: var(--mono); color: var(--text-3); font-size: 11px; white-space: nowrap; }
+        .media figcaption b { color: var(--text); font-weight: 500; }
+        .media .num {
+            font-family: var(--mono); color: var(--text-3); font-size: 11px;
+            white-space: nowrap; border: 1px solid var(--line-strong);
+            border-radius: 4px; padding: 2px 6px;
+        }
 
+        /* ---- alpha layers ---- */
         .alpha-grid { padding: 44px 28px; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
         .alpha-tile {
             width: 118px; height: 118px; border-radius: 12px; border: 1px solid var(--line);
@@ -142,49 +188,62 @@
             background-size: 16px 16px;
             background-position: 0 0, 8px 8px;
             background-color: var(--checker-b);
-            display: flex; align-items: center; justify-content: center;
+            display: flex; align-items: flex-end; justify-content: center;
+            padding-bottom: 10px;
         }
         .alpha-tile span {
             font-family: var(--mono); font-size: 11px; color: var(--text);
             background: var(--surface); padding: 4px 8px; border-radius: 5px; border: 1px solid var(--line);
+            display: inline-flex; align-items: center; gap: 6px;
         }
+        .alpha-tile i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+        .t-braco i { background: var(--l-braco); }
+        .t-cabeca i { background: var(--l-cabeca); }
+        .t-cabelo i { background: var(--l-cabelo); }
 
         /* ---- included ---- */
-        .included { margin-top: 112px; }
+        .included { margin-top: 120px; }
         .included-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
         .included-head h2 { margin: 0; }
-        .included-head span { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+        .included-head span {
+            font-family: var(--mono); font-size: 11px; color: var(--text-3);
+            border: 1px solid var(--line-strong); border-radius: 4px; padding: 3px 8px;
+            white-space: nowrap;
+        }
         .checklist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-        .checklist div { background: var(--ink); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
-        .checklist b { font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-        .checklist b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+        .checklist div { background: var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 6px; transition: background-color .15s ease; }
+        .checklist div:hover { background: var(--surface); }
+        .checklist b { font-size: 14.5px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .checklist b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); flex: none; }
         .checklist small { font-size: 13px; line-height: 1.45; color: var(--text-3); padding-left: 14px; }
 
-        /* ---- price band ---- */
-        .price { margin-top: 112px; }
+        /* ---- price ---- */
+        .price { margin-top: 120px; }
         .price-card {
             border: 1px solid var(--line-strong); border-radius: var(--radius);
-            background: linear-gradient(160deg, var(--surface), var(--ink) 65%);
+            background: var(--surface);
             padding: 40px 44px;
             display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
         }
-        .price-card .kicker { margin-bottom: 8px; }
-        .price-card h2 { margin: 0 0 6px; }
+        .price-card .kicker { margin-bottom: 10px; }
+        .price-card h2 { margin: 0 0 8px; }
         .price-card p { margin: 0; color: var(--text-2); font-size: 14.5px; }
-        .price-big { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
-        .price-big strong { font-size: 40px; letter-spacing: -1px; font-weight: 650; }
-        .price-big span { color: var(--text-3); font-size: 14px; }
+        .price-big { display: flex; align-items: baseline; gap: 10px; margin-top: 16px; }
+        .price-big strong { font-size: 42px; letter-spacing: -1.5px; font-weight: 600; }
+        .price-big span { color: var(--text-3); font-size: 13px; font-family: var(--mono); }
+        .price-side { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
         .price-card .btn-primary { padding: 15px 28px; }
+        .price-note { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
 
         /* ---- faq ---- */
-        .faq { margin-top: 112px; max-width: 780px; }
-        .faq h2 { margin-bottom: 26px; }
+        .faq { margin-top: 120px; max-width: 800px; }
+        .faq h2 { margin-bottom: 28px; }
         details { border-bottom: 1px solid var(--line); }
         details:first-of-type { border-top: 1px solid var(--line); }
         summary {
             list-style: none; cursor: pointer;
             padding: 20px 40px 20px 0; position: relative;
-            font-size: 16.5px; font-weight: 600;
+            font-size: 16.5px; font-weight: 500;
         }
         summary::-webkit-details-marker { display: none; }
         summary::after {
@@ -192,36 +251,50 @@
             font-family: var(--mono); font-size: 20px; color: var(--text-3); font-weight: 400;
             transition: color .2s ease;
         }
-        details[open] summary::after { content: "\2212"; color: var(--accent); }
+        details[open] summary::after { content: "\2212"; color: var(--accent-text); }
         summary:hover::after { color: var(--text-2); }
-        details p { margin: -4px 0 22px; color: var(--text-2); font-size: 15.5px; line-height: 1.6; max-width: 62ch; }
+        details p { margin: -4px 0 22px; color: var(--text-2); font-size: 15.5px; line-height: 1.65; max-width: 62ch; }
 
-        footer { padding: 40px 0 44px; margin-top: 96px; border-top: 1px solid var(--line); }
+        footer { padding: 40px 0 44px; margin-top: 100px; border-top: 1px solid var(--line); }
         .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
+        .foot-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text-2); }
+        .foot-brand img { width: 20px; height: 20px; }
+        .foot-brand .ver { font-family: var(--mono); font-size: 11px; color: var(--text-3); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 5px; }
         .foot a { color: var(--text-3); text-decoration: none; }
         .foot a:hover { color: var(--text-2); }
 
+        /* ---- motion ---- */
+        @media (prefers-reduced-motion: no-preference) {
+            .copy > * { opacity: 0; animation: rise .45s cubic-bezier(.2, .7, .3, 1) forwards; }
+            .copy > *:nth-child(1) { animation-delay: .04s; }
+            .copy > *:nth-child(2) { animation-delay: .10s; }
+            .copy > *:nth-child(3) { animation-delay: .16s; }
+            .copy > *:nth-child(4) { animation-delay: .22s; }
+            .copy > *:nth-child(5) { animation-delay: .28s; }
+            .copy > *:nth-child(6) { animation-delay: .34s; }
+            @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
         }
 
         @media (max-width: 860px) {
-            main { padding-top: 36px; }
-            .hero { gap: 44px; }
+            main { padding-top: 40px; }
             .nav-links { display: none; }
             .wrap { padding: 0 20px; }
             .steps { margin-top: 56px; }
-            .steps li + li::before { width: 14px; margin: 0 8px; }
-            .feature { grid-template-columns: 1fr; gap: 28px; margin-top: 80px; }
+            .steps ol { grid-template-columns: 1fr 1fr; gap: 20px 20px; }
+            .feature { grid-template-columns: 1fr; gap: 28px; margin-top: 84px; }
             .feature.flip .media { order: 0; }
             .checklist { grid-template-columns: 1fr 1fr; }
-            .included, .faq, .price { margin-top: 80px; }
+            .included, .faq, .price { margin-top: 84px; }
             .price-card { padding: 28px 24px; }
-            .price-big strong { font-size: 32px; }
+            .price-big strong { font-size: 34px; }
         }
         @media (max-width: 520px) {
+            .steps ol { grid-template-columns: 1fr; }
             .checklist { grid-template-columns: 1fr; }
-            .alpha-tile { width: 90px; height: 90px; }
+            .alpha-tile { width: 96px; height: 96px; }
         }
     </style>
 </head>
@@ -229,7 +302,7 @@
     <header>
         <div class="wrap nav">
             <a class="brand" href="#">
-                <img src="media/recut-logo-256.png" alt="Logo do ReCut" width="32" height="32">
+                <img src="media/recut-logo-256.png" alt="Logo do ReCut" width="30" height="30">
                 <span>ReCut</span>
             </a>
             <div class="nav-right">
@@ -248,8 +321,8 @@
         <!-- HERO -->
         <div class="wrap hero">
             <div class="copy">
-                <div class="eyebrow">Recorte em camadas · Windows 10 e 11</div>
-                <h1>Corte anime em camadas. Em minutos, não em horas.</h1>
+                <div class="eyebrow">recorte em camadas · Windows 10 e 11</div>
+                <h1>Corte anime em <span class="hl">camadas</span>. Em minutos, não em horas.</h1>
                 <p class="sub">O ReCut separa braço, cabeça e cabelo do personagem e entrega cada parte em PNG transparente, pronta para animar no After Effects, Premiere, CapCut ou qualquer editor.</p>
                 <div class="actions">
                     <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
@@ -268,7 +341,6 @@
                     <span>Garantia de 7 dias</span>
                 </div>
             </div>
-
         </div>
 
         <!-- STEPS -->
@@ -283,13 +355,14 @@
         </div>
 
         <!-- MANUAL PROCESS -->
-        <section class="wrap feature" id="manual" style="margin-top: 72px;">
+        <section class="wrap feature" id="manual" style="margin-top: 76px;">
             <div class="text">
                 <p class="kicker">nunca mais passe por isso</p>
                 <h2>Recortar na mão é lento. Muito lento.</h2>
                 <p>Laço, máscara, ajusta a borda, refaz para o braço, depois a cabeça, depois o cabelo… e no fim ainda sobra fundo para limpar. O ReCut faz esse trabalho em uma passada e devolve cada parte separada.</p>
             </div>
             <figure class="media">
+                <div class="media-bar"><span class="dot"></span><span>processo-manual.mp4</span><span class="dur">00:12</span></div>
                 <img src="media/processo-manual.gif" alt="Processo manual: recortar camada por camada no editor, demorado e repetitivo" width="480" height="480" loading="lazy">
                 <figcaption><b>Do jeito antigo: na mão, camada por camada</b><span class="num">antes</span></figcaption>
             </figure>
@@ -303,6 +376,7 @@
                 <p>Em vez de um único recorte achatado, o ReCut devolve o personagem dividido nas partes que você anima. Cada peça sai em PNG com fundo transparente, já nomeada, pronta para virar camada no editor.</p>
             </div>
             <figure class="media">
+                <div class="media-bar"><span class="dot"></span><span>recut-remocao.mp4</span><span class="dur">00:06</span></div>
                 <img src="media/recut-remocao.gif" alt="Demo do ReCut: remoção rápida do personagem, pronta para edição" width="720" height="626" loading="lazy">
                 <figcaption><b>Recorte rápido, pronto pra edição</b><span class="num">01</span></figcaption>
             </figure>
@@ -311,6 +385,7 @@
         <!-- FEATURE 2 -->
         <section class="wrap feature flip">
             <figure class="media">
+                <div class="media-bar"><span class="dot"></span><span>recut-upscale.mp4</span><span class="dur">00:05</span></div>
                 <img src="media/recut-upscale.gif" alt="Demo do ReCut: imagem de entrada em baixa resolução tratada antes do recorte" width="440" height="311" loading="lazy">
                 <figcaption><b>Entrada em baixa resolução</b><span class="num">02</span></figcaption>
             </figure>
@@ -329,10 +404,11 @@
                 <p>O resultado é PNG com canal alfa: o personagem entra no seu projeto sem caixa branca em volta, sem precisar re-selecionar nada no editor. É só arrastar para a timeline.</p>
             </div>
             <figure class="media">
+                <div class="media-bar"><span class="dot"></span><span>saida/</span><span class="dur">3 camadas</span></div>
                 <div class="alpha-grid">
-                    <div class="alpha-tile"><span>braço.png</span></div>
-                    <div class="alpha-tile"><span>cabeça.png</span></div>
-                    <div class="alpha-tile"><span>cabelo.png</span></div>
+                    <div class="alpha-tile t-braco"><span><i></i>braço.png</span></div>
+                    <div class="alpha-tile t-cabeca"><span><i></i>cabeça.png</span></div>
+                    <div class="alpha-tile t-cabelo"><span><i></i>cabelo.png</span></div>
                 </div>
                 <figcaption><b>Saída em PNG com canal alfa</b><span class="num">03</span></figcaption>
             </figure>
@@ -365,10 +441,13 @@
                     <p>Ativação por chave, 1 chave por PC. Atualizações da versão inclusas.</p>
                     <div class="price-big"><strong>R$ 79,90</strong><span>à vista · garantia de 7 dias</span></div>
                 </div>
-                <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Testar a demo grátis
-                </a>
+                <div class="price-side">
+                    <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Testar a demo grátis
+                    </a>
+                    <span class="price-note">ativação na hora · 1 chave = 1 PC</span>
+                </div>
             </div>
         </section>
 
@@ -408,8 +487,13 @@
 
     <footer>
         <div class="wrap foot">
-            <span>ReCut · recorte em camadas para editores de vídeo</span>
-            <span><a href="https://calendly.com/jackcabu/30min" target="_blank" rel="noopener">Agendar</a> · <a href="https://github.com/jakesinata-star/recut-releases/releases">Versões</a> · Windows 10/11</span>
+            <span class="foot-brand">
+                <img src="media/recut-logo-256.png" alt="" width="20" height="20">
+                ReCut
+                <span class="ver">v0.1.2</span>
+            </span>
+            <span>recorte em camadas para editores de vídeo · Windows 10/11</span>
+            <span><a href="https://calendly.com/jackcabu/30min" target="_blank" rel="noopener">Agendar</a> · <a href="https://github.com/jakesinata-star/recut-releases/releases">Versões</a></span>
         </div>
     </footer>
 </body>
