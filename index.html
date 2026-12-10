@@ -105,6 +105,23 @@
 
     .hero { position: relative; padding: 96px 32px 80px; overflow: hidden; }
 
+    .hero-top {
+      width: 100%;
+      height: 260px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; min-height: 60vh; }
 
     @media (max-width: 768px) { .hero-grid { grid-template-columns: 1fr; gap: 32px; min-height: auto; } }
@@ -344,25 +361,33 @@
 
   <main id="main">
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <h1>Recorte seu personagem em <strong>camadas</strong> e anime de verdade</h1>
-          <p>O ReCut separa braço, cabeça e cabelo automaticamente e entrega cada parte em PNG com transparência. Pronto para colocar direto na timeline do After Effects.</p>
-          <div class="hero-actions">
-            <a href="#demo" class="btn btn-primary">Baixar demo grátis</a>
-            <a href="#precos" class="btn btn-secondary">R$ 79,90 vitalício</a>
-          </div>
-          <div class="pricing-note">
-            <span>1 chave = 1 PC</span>
-            <span>·</span>
-            <span>Garantia de 7 dias</span>
-          </div>
-        </div>
-        <div class="product-frame" aria-label="Pré-visualização do ReCut">
-          <video class="product-video" autoplay muted loop playsinline poster="media/videos/recorte-01.gif">
+      <div class="container">
+        <div class="hero-top">
+          <video class="hero-video" autoplay muted loop playsinline poster="media/videos/recorte-01.gif">
             <source src="media/videos/recorte-01.gif" type="image/gif">
             Seu navegador não suporta vídeo.
           </video>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <h2>Nunca mais passe por isso</h2>
+            <p>Recortar personagem à mão, parte por parte, pode levar horas por clipe — e o resultado ainda sai com contorno ruim. O ReCut separa braço, cabeça e cabelo em segundos, poupando tempo num processo que antes era demorado.</p>
+            <div class="hero-actions">
+              <a href="#demo" class="btn btn-primary">Baixar demo grátis</a>
+              <a href="#precos" class="btn btn-secondary">R$ 79,90 vitalício</a>
+            </div>
+            <div class="pricing-note">
+              <span>1 chave = 1 PC</span>
+              <span>·</span>
+              <span>Garantia de 7 dias</span>
+            </div>
+          </div>
+          <div class="product-frame" aria-label="Pré-visualização do ReCut">
+            <video class="product-video" autoplay muted loop playsinline poster="media/videos/recorte-02.gif">
+              <source src="media/videos/recorte-02.gif" type="image/gif">
+              Seu navegador não suporta vídeo.
+            </video>
+          </div>
         </div>
       </div>
     </section>
