@@ -27,9 +27,6 @@
             --text-3: #6b6880;
             --accent: #5b63e6;
             --accent-text: #8f95f4;
-            --l-braco: #5b63e6;
-            --l-cabeca: #f1f0f7;
-            --l-cabelo: #aaa4c4;
             --checker-a: #2b2e3a;
             --checker-b: #3c4050;
             --radius: 16px;
@@ -185,29 +182,6 @@
             border-radius: 4px; padding: 2px 6px;
         }
 
-        /* ---- alpha layers ---- */
-        .alpha-grid { padding: 44px 28px; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .alpha-tile {
-            width: 118px; height: 118px; border-radius: 12px; border: 1px solid var(--line);
-            background-image:
-                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%),
-                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%);
-            background-size: 16px 16px;
-            background-position: 0 0, 8px 8px;
-            background-color: var(--checker-b);
-            display: flex; align-items: flex-end; justify-content: center;
-            padding-bottom: 10px;
-        }
-        .alpha-tile span {
-            font-family: var(--mono); font-size: 11px; color: var(--text);
-            background: var(--surface); padding: 4px 8px; border-radius: 5px; border: 1px solid var(--line);
-            display: inline-flex; align-items: center; gap: 6px;
-        }
-        .alpha-tile i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
-        .t-braco i { background: var(--l-braco); }
-        .t-cabeca i { background: var(--l-cabeca); }
-        .t-cabelo i { background: var(--l-cabelo); }
-
         /* ---- included ---- */
         .included { margin-top: 120px; }
         .included-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
@@ -303,7 +277,6 @@
         @media (max-width: 520px) {
             .steps ol { grid-template-columns: 1fr; }
             .checklist { grid-template-columns: 1fr; }
-            .alpha-tile { width: 96px; height: 96px; }
         }
     </style>
 </head>
@@ -339,7 +312,7 @@
                 <div class="actions">
                     <a href="https://pay.kiwify.com.br/noFL1ZA" class="btn btn-primary">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                        Comprar licença · R$ 79,90
+                        Quero o ReCut
                     </a>
                     <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-quiet">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -408,24 +381,6 @@
             </div>
         </section>
 
-        <!-- FEATURE 3 -->
-        <section class="wrap feature">
-            <div class="text">
-                <p class="kicker">transparência de verdade</p>
-                <h2>Fundo transparente, não fundo “branco”.</h2>
-                <p>O resultado é PNG com canal alfa: o personagem entra no seu projeto sem caixa branca em volta, sem precisar re-selecionar nada no editor. É só arrastar para a timeline.</p>
-            </div>
-            <figure class="media">
-                <div class="media-bar"><span class="dot"></span><span>saida/</span><span class="dur">3 camadas</span></div>
-                <div class="alpha-grid">
-                    <div class="alpha-tile t-braco"><span><i></i>braço.png</span></div>
-                    <div class="alpha-tile t-cabeca"><span><i></i>cabeça.png</span></div>
-                    <div class="alpha-tile t-cabelo"><span><i></i>cabelo.png</span></div>
-                </div>
-                <figcaption><b>Saída em PNG com canal alfa</b><span class="num">03</span></figcaption>
-            </figure>
-        </section>
-
         <!-- INCLUDED -->
         <section class="wrap included" id="demo">
             <div class="included-head">
@@ -456,7 +411,7 @@
                 <div class="price-side">
                     <a href="https://pay.kiwify.com.br/noFL1ZA" class="btn btn-primary">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                        Comprar agora
+                        Quero o ReCut
                     </a>
                     <span class="price-note">ativação na hora · 1 chave = 1 PC</span>
                     <a class="price-demo" href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe">ou baixe a demo grátis</a>
