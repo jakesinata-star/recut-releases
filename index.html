@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReCut - recorte de personagens em camadas</title>
+    <title>ReCut - recorte de personagens em camadas para animadores</title>
+    <meta name="description" content="O ReCut separa braço, cabeça e cabelo do personagem de anime em PNG transparente, pronto para animar no After Effects, Premiere, CapCut ou qualquer editor.">
     <link rel="icon" type="image/png" href="media/recut-logo-256.png">
     <style>
         :root {
@@ -19,8 +20,10 @@
             --checker-a: #2b2e3a;
             --checker-b: #3c4050;
             --radius: 16px;
+            --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
         }
         * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         html, body { margin: 0; padding: 0; }
         body {
             font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -33,88 +36,234 @@
         }
         .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 32px; }
 
-        header { padding: 28px 0; }
-        .nav { display: flex; align-items: center; justify-content: space-between; }
+        header {
+            position: sticky; top: 0; z-index: 20;
+            background: rgba(19, 21, 29, 0.86);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
         .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-        .brand svg { width: 34px; height: 34px; display: block; }
+        .brand img { width: 32px; height: 32px; display: block; }
         .brand span { font-size: 19px; font-weight: 600; letter-spacing: 0.2px; }
+        .nav-right { display: flex; align-items: center; gap: 26px; }
+        .nav-links { display: flex; align-items: center; gap: 26px; }
         .nav-link { color: var(--text-2); text-decoration: none; font-size: 14px; transition: color .15s ease; }
         .nav-link:hover { color: var(--text); }
+        .nav-cta {
+            font-size: 14px; font-weight: 600; color: var(--text); text-decoration: none;
+            border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 14px;
+            transition: border-color .15s ease, background-color .15s ease;
+        }
+        .nav-cta:hover { border-color: var(--text-3); background: var(--surface); }
 
-        main { flex: 1; padding: 40px 0 72px; }
-        .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; width: 100%; }
+        main { flex: 1; padding: 56px 0 24px; }
 
+        /* ---- hero ---- */
+        .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
         .eyebrow {
-            font-family: ui-monospace, Consolas, monospace;
+            font-family: var(--mono);
             font-size: 12px; color: var(--text-3);
             display: flex; align-items: center; gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
-        .eyebrow::before { content: ""; width: 10px; height: 10px; border-left: 2px solid var(--accent); border-top: 2px solid var(--accent); }
+        .eyebrow::before {
+            content: ""; width: 10px; height: 10px;
+            border-left: 2px solid var(--accent); border-top: 2px solid var(--accent);
+        }
+        h1 {
+            font-size: clamp(34px, 4.6vw, 54px);
+            line-height: 1.06; font-weight: 650; letter-spacing: -1px;
+            margin: 0 0 20px; text-wrap: balance;
+        }
+        .sub { font-size: 17px; line-height: 1.55; color: var(--text-2); max-width: 46ch; margin: 0 0 30px; }
 
-        h1 { font-size: 42px; line-height: 1.12; font-weight: 600; letter-spacing: -0.5px; margin: 0 0 18px; }
-        .sub { font-size: 17px; line-height: 1.55; color: var(--text-2); max-width: 46ch; margin: 0 0 32px; }
-
-        .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+        .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
         .btn {
             display: inline-flex; align-items: center; gap: 10px;
-            padding: 14px 26px; font-size: 15px; font-weight: 600;
+            padding: 14px 24px; font-size: 15px; font-weight: 600;
             text-decoration: none; border-radius: 10px;
-            transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+            transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
         }
-        .btn-primary { background: var(--text); color: var(--ink); }
-        .btn-primary:hover { background: #ffffff; }
-        .btn-buy { background: var(--accent); color: #ffffff; }
-        .btn-buy:hover { background: #6d74ea; }
+        .btn:active { transform: translateY(1px); }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: #6d74ea; }
         .btn-quiet { color: var(--text-2); border: 1px solid var(--line-strong); }
         .btn-quiet:hover { color: var(--text); border-color: var(--text-3); }
-        .btn svg { width: 16px; height: 16px; }
+        .btn svg { width: 16px; height: 16px; flex: none; }
 
-        .meta { font-size: 13px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 8px 14px; }
+        .price-line {
+            display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+            font-size: 14px; color: var(--text-2); margin-bottom: 10px;
+        }
+        .price-line b { color: var(--text); font-size: 17px; font-weight: 650; }
+        .meta { font-size: 13px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 6px 14px; }
         .meta span { display: inline-flex; align-items: center; gap: 14px; }
-        .meta span + span::before { content: "·"; color: var(--text-3); }
+        .meta span + span::before { content: "\00b7"; color: var(--text-3); }
 
-        .pain { display: flex; flex-direction: column; gap: 16px; }
-        .pain-title { font-size: 26px; font-weight: 600; letter-spacing: -0.3px; margin: 0; }
-        .pain-sub { font-size: 15px; line-height: 1.55; color: var(--text-2); margin: 0; max-width: 52ch; }
-        .pain-sub b { color: var(--text); font-weight: 600; }
-        .pain-media {
-            position: relative; border-radius: var(--radius); overflow: hidden;
-            border: 1px solid var(--line); background: var(--surface);
+        /* ---- hero stage ---- */
+        .stage { position: relative; aspect-ratio: 4 / 3.4; }
+        .sheet { position: absolute; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+        .sheet-3 { inset: 36px 0 0 36px; }
+        .sheet-2 { inset: 18px 18px 18px 18px; background: var(--raised); }
+        .sheet-1 { inset: 0 36px 36px 0; background: var(--ink); overflow: hidden; }
+        .checker {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%),
+                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            background-color: var(--checker-b);
+            opacity: .35;
         }
-        .pain-media img { display: block; width: 100%; height: auto; }
-        .pain-media .stamp {
-            position: absolute; top: 12px; left: 12px;
-            font-family: ui-monospace, Consolas, monospace; font-size: 11px;
-            color: var(--text-2); background: rgba(19, 21, 29, 0.82);
-            border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px;
-            backdrop-filter: blur(4px);
+        .figure { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+        .figure svg { width: 72%; height: 72%; }
+        .marquee { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .marquee rect {
+            fill: none; stroke: var(--accent); stroke-width: 1.5;
+            stroke-dasharray: 7 6; opacity: .8; vector-effect: non-scaling-stroke;
+            animation: ants 14s linear infinite;
+        }
+        @keyframes ants { to { stroke-dashoffset: -260; } }
+        .tag {
+            position: absolute;
+            font-family: var(--mono);
+            font-size: 11px; color: var(--text-2);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 4px 8px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .tag i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+        .tag-1 { top: 14px; left: 14px; }
+        .tag-2 { top: 50px; left: 30px; }
+        .tag-3 { top: 86px; left: 46px; }
+
+        /* ---- steps strip ---- */
+        .steps { margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .steps ol {
+            list-style: none; margin: 0; padding: 18px 0;
+            display: flex; flex-wrap: wrap; gap: 6px 0;
+            font-size: 14px; color: var(--text-2);
+        }
+        .steps li { display: flex; align-items: center; }
+        .steps li + li::before {
+            content: ""; width: 26px; height: 1px; background: var(--line-strong);
+            margin: 0 14px; display: inline-block;
+        }
+        .steps b { font-family: var(--mono); font-size: 11px; color: var(--text-3); font-weight: 400; margin-right: 8px; }
+
+        /* ---- sections ---- */
+        section { scroll-margin-top: 80px; }
+        .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 112px; }
+        .feature.flip .media { order: -1; }
+        .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); margin: 0 0 12px; }
+        h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; font-weight: 650; letter-spacing: -0.5px; margin: 0 0 14px; text-wrap: balance; }
+        .feature p { font-size: 16px; line-height: 1.6; color: var(--text-2); margin: 0; max-width: 52ch; }
+
+        .media { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+        .media img { display: block; width: 100%; height: auto; }
+        .media figcaption {
+            padding: 12px 16px; font-size: 13px; color: var(--text-2);
+            display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+            border-top: 1px solid var(--line);
+        }
+        .media figcaption b { color: var(--text); font-weight: 600; }
+        .media .num { font-family: var(--mono); color: var(--text-3); font-size: 11px; white-space: nowrap; }
+
+        .alpha-grid { padding: 44px 28px; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .alpha-tile {
+            width: 118px; height: 118px; border-radius: 12px; border: 1px solid var(--line);
+            background-image:
+                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%),
+                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+            background-color: var(--checker-b);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .alpha-tile span {
+            font-family: var(--mono); font-size: 11px; color: var(--text);
+            background: var(--surface); padding: 4px 8px; border-radius: 5px; border: 1px solid var(--line);
         }
 
-        .showcase { margin-top: 104px; }
-        .showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
-        .showcase h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.3px; margin: 0; }
-        .showcase-head span { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-3); }
-        .clips { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
-        .clip { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-        .clip img { display: block; width: 100%; height: auto; }
-        .clip figcaption { padding: 14px 18px; font-size: 14px; color: var(--text-2); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-        .clip figcaption b { color: var(--text); font-weight: 600; }
-        .clip .num { font-family: ui-monospace, Consolas, monospace; color: var(--text-3); font-size: 12px; white-space: nowrap; }
+        /* ---- included ---- */
+        .included { margin-top: 112px; }
+        .included-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+        .included-head h2 { margin: 0; }
+        .included-head span { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+        .checklist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+        .checklist div { background: var(--ink); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+        .checklist b { font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .checklist b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+        .checklist small { font-size: 13px; line-height: 1.45; color: var(--text-3); padding-left: 14px; }
 
-        footer { padding: 28px 0 36px; border-top: 1px solid var(--line); }
+        /* ---- price band ---- */
+        .price { margin-top: 112px; }
+        .price-card {
+            border: 1px solid var(--line-strong); border-radius: var(--radius);
+            background: linear-gradient(160deg, var(--surface), var(--ink) 65%);
+            padding: 40px 44px;
+            display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+        }
+        .price-card .kicker { margin-bottom: 8px; }
+        .price-card h2 { margin: 0 0 6px; }
+        .price-card p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+        .price-big { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+        .price-big strong { font-size: 40px; letter-spacing: -1px; font-weight: 650; }
+        .price-big span { color: var(--text-3); font-size: 14px; }
+        .price-card .btn-primary { padding: 15px 28px; }
+
+        /* ---- faq ---- */
+        .faq { margin-top: 112px; max-width: 780px; }
+        .faq h2 { margin-bottom: 26px; }
+        details { border-bottom: 1px solid var(--line); }
+        details:first-of-type { border-top: 1px solid var(--line); }
+        summary {
+            list-style: none; cursor: pointer;
+            padding: 20px 40px 20px 0; position: relative;
+            font-size: 16.5px; font-weight: 600;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+            font-family: var(--mono); font-size: 20px; color: var(--text-3); font-weight: 400;
+            transition: color .2s ease;
+        }
+        details[open] summary::after { content: "\2212"; color: var(--accent); }
+        summary:hover::after { color: var(--text-2); }
+        details p { margin: -4px 0 22px; color: var(--text-2); font-size: 15.5px; line-height: 1.6; max-width: 62ch; }
+
+        footer { padding: 40px 0 44px; margin-top: 96px; border-top: 1px solid var(--line); }
         .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
         .foot a { color: var(--text-3); text-decoration: none; }
         .foot a:hover { color: var(--text-2); }
 
+        @media (prefers-reduced-motion: reduce) {
+            .marquee rect { animation: none; }
+            html { scroll-behavior: auto; }
+        }
+
         @media (max-width: 860px) {
-            .hero { grid-template-columns: 1fr; gap: 48px; }
-            h1 { font-size: 32px; }
-            .pain-media { max-width: 420px; }
-            main { padding: 24px 0 48px; }
+            main { padding-top: 36px; }
+            .hero { grid-template-columns: 1fr; gap: 44px; }
+            .stage { max-width: 420px; }
+            .nav-links { display: none; }
             .wrap { padding: 0 20px; }
-            .clips { grid-template-columns: 1fr; }
-            .showcase { margin-top: 72px; }
+            .steps { margin-top: 56px; }
+            .steps li + li::before { width: 14px; margin: 0 8px; }
+            .feature { grid-template-columns: 1fr; gap: 28px; margin-top: 80px; }
+            .feature.flip .media { order: 0; }
+            .checklist { grid-template-columns: 1fr 1fr; }
+            .included, .faq, .price { margin-top: 80px; }
+            .price-card { padding: 28px 24px; }
+            .price-big strong { font-size: 32px; }
+        }
+        @media (max-width: 520px) {
+            .checklist { grid-template-columns: 1fr; }
+            .alpha-tile { width: 90px; height: 90px; }
         }
     </style>
 </head>
@@ -122,66 +271,190 @@
     <header>
         <div class="wrap nav">
             <a class="brand" href="#">
-                <img src="media/recut-logo-256.png" alt="Logo do ReCut" width="34" height="34">
+                <img src="media/recut-logo-256.png" alt="Logo do ReCut" width="32" height="32">
                 <span>ReCut</span>
             </a>
-            <a class="nav-link" href="https://calendly.com/jackcabu/30min" target="_blank" rel="noopener">Agendar apresentação</a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a class="nav-link" href="#recursos">Recursos</a>
+                    <a class="nav-link" href="#demo">Demo</a>
+                    <a class="nav-link" href="#preco">Preço</a>
+                    <a class="nav-link" href="#faq">Perguntas</a>
+                </div>
+                <a class="nav-cta" href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe">Baixar demo</a>
+            </div>
         </div>
     </header>
 
     <main>
+        <!-- HERO -->
         <div class="wrap hero">
             <div class="copy">
-                <div class="eyebrow">Recorte em camadas · Windows</div>
-                <h1>O jeito mais prático para recortar seus personagens</h1>
-                <p class="sub">O ReCut recorta personagens de anime e entrega cada parte pronta em PNG transparente. Funciona com qualquer editor de vídeo.</p>
+                <div class="eyebrow">Recorte em camadas · Windows 10 e 11</div>
+                <h1>Corte anime em camadas. Em minutos, não em horas.</h1>
+                <p class="sub">O ReCut separa braço, cabeça e cabelo do personagem e entrega cada parte em PNG transparente, pronta para animar no After Effects, Premiere, CapCut ou qualquer editor.</p>
                 <div class="actions">
                     <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         Baixar demo grátis
                     </a>
-                    <a href="https://pay.kiwify.com.br/noFL1ZA" target="_blank" rel="noopener" class="btn btn-buy">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                        Comprar licença
-                    </a>
                     <a href="https://calendly.com/jackcabu/30min" target="_blank" rel="noopener" class="btn btn-quiet">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        Agendar horário para aprensentação.(20-30min)
+                        Ver ao vivo (30 min)
                     </a>
                 </div>
+                <div class="price-line"><b>R$ 79,90</b> licença vitalícia · 5 recortes grátis na demo</div>
                 <div class="meta">
-                    <span>Demo: 5 recortes grátis</span>
-                    <span>Licença vitalícia R$ 79,90</span>
+                    <span>Windows 10/11</span>
                     <span>1 chave = 1 PC</span>
                     <span>Garantia de 7 dias</span>
                 </div>
             </div>
 
-            <div class="pain">
-                <h2 class="pain-title">Nunca mais passe por isso</h2>
-                <p class="pain-sub">Recortar personagem à mão, parte por parte, pode levar <b>horas por clipe</b> — e o resultado ainda sai com contorno ruim. O ReCut separa braço, cabeça e cabelo em segundos.</p>
-                <div class="pain-media">
-                    <img src="media/processo-manual.gif" alt="Animação do processo manual de recorte: lento e demorado" width="480" height="480">
-                    <span class="stamp">recorte manual · sem ReCut</span>
+            <div class="stage" aria-hidden="true">
+                <div class="sheet sheet-3"></div>
+                <div class="sheet sheet-2"></div>
+                <div class="sheet sheet-1">
+                    <div class="checker"></div>
+                    <div class="figure">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <g>
+                                <path d="M62 150 Q58 118 78 104 L78 150 Z" fill="#5b63e6" opacity="0.9"/>
+                                <circle cx="100" cy="86" r="34" fill="#f1f0f7"/>
+                                <path d="M66 80 Q70 44 104 46 Q136 48 136 82 Q128 62 108 60 Q84 58 66 80 Z" fill="#aaa4c4"/>
+                                <path d="M66 80 Q60 96 68 106 Q64 84 76 72 Z" fill="#aaa4c4"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <svg class="marquee" viewBox="0 0 400 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="396" height="336" rx="12"></rect>
+                    </svg>
+                    <span class="tag tag-1"><i style="background:#5b63e6"></i>braço</span>
+                    <span class="tag tag-2"><i style="background:#f1f0f7"></i>cabeça</span>
+                    <span class="tag tag-3"><i style="background:#aaa4c4"></i>cabelo</span>
                 </div>
             </div>
         </div>
 
-        <section class="wrap showcase" aria-label="Demonstrações do ReCut">
-            <div class="showcase-head">
-                <h2>Veja o programa em ação</h2>
-                <span>demo · gifs</span>
+        <!-- STEPS -->
+        <div class="wrap steps" aria-label="Como funciona">
+            <ol>
+                <li><b>01</b>Abra o vídeo ou a imagem</li>
+                <li><b>02</b>Aponte o personagem</li>
+                <li><b>03</b>O ReCut separa as camadas</li>
+                <li><b>04</b>Exporte PNG transparente</li>
+                <li><b>05</b>Anime no seu editor</li>
+            </ol>
+        </div>
+
+        <!-- FEATURE 1 -->
+        <section class="wrap feature" id="recursos">
+            <div class="text">
+                <p class="kicker">recorte em camadas</p>
+                <h2>Uma parte por camada: braço, cabeça, cabelo.</h2>
+                <p>Em vez de um único recorte achatado, o ReCut devolve o personagem dividido nas partes que você anima. Cada peça sai em PNG com fundo transparente, já nomeada, pronta para virar camada no editor.</p>
             </div>
-            <div class="clips">
-                <figure class="clip">
-                    <img src="media/recut-remocao.gif" alt="Demo do ReCut: remoção rápida do personagem, pronta para edição" width="720" height="626" loading="lazy">
-                    <figcaption><b>Recorte rápido, pronto pra edição</b><span class="num">01</span></figcaption>
-                </figure>
-                <figure class="clip">
-                    <img src="media/recut-upscale.gif" alt="Demo do ReCut: imagem de entrada em baixa resolução tratada antes do recorte" width="440" height="311" loading="lazy">
-                    <figcaption><b>Entrada em baixa resolução</b><span class="num">02</span></figcaption>
-                </figure>
+            <figure class="media">
+                <img src="media/recut-remocao.gif" alt="Demo do ReCut: remoção rápida do personagem, pronta para edição" width="720" height="626" loading="lazy">
+                <figcaption><b>Recorte rápido, pronto pra edição</b><span class="num">01</span></figcaption>
+            </figure>
+        </section>
+
+        <!-- FEATURE 2 -->
+        <section class="wrap feature flip">
+            <figure class="media">
+                <img src="media/recut-upscale.gif" alt="Demo do ReCut: imagem de entrada em baixa resolução tratada antes do recorte" width="440" height="311" loading="lazy">
+                <figcaption><b>Entrada em baixa resolução</b><span class="num">02</span></figcaption>
+            </figure>
+            <div class="text">
+                <p class="kicker">antes de recortar</p>
+                <h2>Frame em baixa resolução? O ReCut trata antes de recortar.</h2>
+                <p>Anime antigo, print comprimido, vídeo do YouTube em 360p: o ReCut faz o upscale da imagem antes do recorte, para a borda da camada sair limpa em vez de serrilhada.</p>
             </div>
+        </section>
+
+        <!-- FEATURE 3 -->
+        <section class="wrap feature">
+            <div class="text">
+                <p class="kicker">transparência de verdade</p>
+                <h2>Fundo transparente, não fundo “branco”.</h2>
+                <p>O resultado é PNG com canal alfa: o personagem entra no seu projeto sem caixa branca em volta, sem precisar re-selecionar nada no editor. É só arrastar para a timeline.</p>
+            </div>
+            <figure class="media">
+                <div class="alpha-grid">
+                    <div class="alpha-tile"><span>braço.png</span></div>
+                    <div class="alpha-tile"><span>cabeça.png</span></div>
+                    <div class="alpha-tile"><span>cabelo.png</span></div>
+                </div>
+                <figcaption><b>Saída em PNG com canal alfa</b><span class="num">03</span></figcaption>
+            </figure>
+        </section>
+
+        <!-- INCLUDED -->
+        <section class="wrap included" id="demo">
+            <div class="included-head">
+                <h2>Tudo que vem no ReCut</h2>
+                <span>licença vitalícia</span>
+            </div>
+            <div class="checklist">
+                <div><b>Recorte em camadas</b><small>Braço, cabeça e cabelo separados.</small></div>
+                <div><b>PNG transparente</b><small>Canal alfa de verdade na exportação.</small></div>
+                <div><b>Upscale antes do corte</b><small>Bordas limpas mesmo em baixa resolução.</small></div>
+                <div><b>Qualquer editor</b><small>After Effects, Premiere, CapCut, DaVinci.</small></div>
+                <div><b>Roda no seu PC</b><small>Seus vídeos não saem da máquina.</small></div>
+                <div><b>Windows 10 e 11</b><small>Instalador simples, sem dependências.</small></div>
+                <div><b>Demo grátis</b><small>5 recortes para testar antes de comprar.</small></div>
+                <div><b>Garantia de 7 dias</b><small>Não serviu? Devolução sem drama.</small></div>
+            </div>
+        </section>
+
+        <!-- PRICE -->
+        <section class="wrap price" id="preco">
+            <div class="price-card">
+                <div>
+                    <p class="kicker">uma compra, sem mensalidade</p>
+                    <h2>Licença vitalícia do ReCut</h2>
+                    <p>Ativação por chave, 1 chave por PC. Atualizações da versão inclusas.</p>
+                    <div class="price-big"><strong>R$ 79,90</strong><span>à vista · garantia de 7 dias</span></div>
+                </div>
+                <a href="https://github.com/jakesinata-star/recut-releases/releases/download/v0.1.2/Recut-Setup-0.1.2.exe" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Testar a demo grátis
+                </a>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="wrap faq" id="faq">
+            <h2>Perguntas antes de baixar</h2>
+            <details open>
+                <summary>Preciso saber editar para usar o ReCut?</summary>
+                <p>Não. Você abre o vídeo ou a imagem, aponta o personagem e o ReCut devolve as camadas em PNG. O arquivo final abre em qualquer editor.</p>
+            </details>
+            <details>
+                <summary>Funciona em qualquer computador?</summary>
+                <p>Roda no Windows 10 e 11. O recorte é leve; imagens muito grandes passando pelo upscale pedem um pouco mais da máquina.</p>
+            </details>
+            <details>
+                <summary>Meus vídeos vão para algum servidor?</summary>
+                <p>Não. O trabalho acontece no seu PC: seus vídeos e imagens não saem da máquina. A internet só entra na hora de ativar a licença.</p>
+            </details>
+            <details>
+                <summary>Com o que eu consigo animar depois?</summary>
+                <p>Qualquer editor que aceite PNG em camadas: After Effects, Premiere, CapCut, DaVinci Resolve e por aí vai.</p>
+            </details>
+            <details>
+                <summary>Posso usar a licença em mais de um PC?</summary>
+                <p>Cada licença vale para 1 PC. Uma chave, uma máquina.</p>
+            </details>
+            <details>
+                <summary>Tem como testar antes de comprar?</summary>
+                <p>Tem. A demo é grátis e vem com 5 recortes para você ver o resultado no seu próprio material.</p>
+            </details>
+            <details>
+                <summary>E se eu não gostar?</summary>
+                <p>Você tem 7 dias de garantia. Não serviu para o seu fluxo, é só pedir a devolução.</p>
+            </details>
         </section>
     </main>
 
