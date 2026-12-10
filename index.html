@@ -60,7 +60,7 @@
         main { flex: 1; padding: 56px 0 24px; }
 
         /* ---- hero ---- */
-        .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+        .hero { display: block; max-width: 780px; }
         .eyebrow {
             font-family: var(--mono);
             font-size: 12px; color: var(--text-3);
@@ -100,46 +100,6 @@
         .meta { font-size: 13px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 6px 14px; }
         .meta span { display: inline-flex; align-items: center; gap: 14px; }
         .meta span + span::before { content: "\00b7"; color: var(--text-3); }
-
-        /* ---- hero stage ---- */
-        .stage { position: relative; aspect-ratio: 4 / 3.4; }
-        .sheet { position: absolute; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-        .sheet-3 { inset: 36px 0 0 36px; }
-        .sheet-2 { inset: 18px 18px 18px 18px; background: var(--raised); }
-        .sheet-1 { inset: 0 36px 36px 0; background: var(--ink); overflow: hidden; }
-        .checker {
-            position: absolute; inset: 0;
-            background-image:
-                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%),
-                linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
-            background-color: var(--checker-b);
-            opacity: .35;
-        }
-        .figure { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-        .figure svg { width: 72%; height: 72%; }
-        .marquee { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .marquee rect {
-            fill: none; stroke: var(--accent); stroke-width: 1.5;
-            stroke-dasharray: 7 6; opacity: .8; vector-effect: non-scaling-stroke;
-            animation: ants 14s linear infinite;
-        }
-        @keyframes ants { to { stroke-dashoffset: -260; } }
-        .tag {
-            position: absolute;
-            font-family: var(--mono);
-            font-size: 11px; color: var(--text-2);
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            padding: 4px 8px;
-            display: flex; align-items: center; gap: 6px;
-        }
-        .tag i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-        .tag-1 { top: 14px; left: 14px; }
-        .tag-2 { top: 50px; left: 30px; }
-        .tag-3 { top: 86px; left: 46px; }
 
         /* ---- steps strip ---- */
         .steps { margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -242,14 +202,12 @@
         .foot a:hover { color: var(--text-2); }
 
         @media (prefers-reduced-motion: reduce) {
-            .marquee rect { animation: none; }
             html { scroll-behavior: auto; }
         }
 
         @media (max-width: 860px) {
             main { padding-top: 36px; }
-            .hero { grid-template-columns: 1fr; gap: 44px; }
-            .stage { max-width: 420px; }
+            .hero { gap: 44px; }
             .nav-links { display: none; }
             .wrap { padding: 0 20px; }
             .steps { margin-top: 56px; }
@@ -311,29 +269,6 @@
                 </div>
             </div>
 
-            <div class="stage" aria-hidden="true">
-                <div class="sheet sheet-3"></div>
-                <div class="sheet sheet-2"></div>
-                <div class="sheet sheet-1">
-                    <div class="checker"></div>
-                    <div class="figure">
-                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <g>
-                                <path d="M62 150 Q58 118 78 104 L78 150 Z" fill="#5b63e6" opacity="0.9"/>
-                                <circle cx="100" cy="86" r="34" fill="#f1f0f7"/>
-                                <path d="M66 80 Q70 44 104 46 Q136 48 136 82 Q128 62 108 60 Q84 58 66 80 Z" fill="#aaa4c4"/>
-                                <path d="M66 80 Q60 96 68 106 Q64 84 76 72 Z" fill="#aaa4c4"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <svg class="marquee" viewBox="0 0 400 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="2" y="2" width="396" height="336" rx="12"></rect>
-                    </svg>
-                    <span class="tag tag-1"><i style="background:#5b63e6"></i>braço</span>
-                    <span class="tag tag-2"><i style="background:#f1f0f7"></i>cabeça</span>
-                    <span class="tag tag-3"><i style="background:#aaa4c4"></i>cabelo</span>
-                </div>
-            </div>
         </div>
 
         <!-- STEPS -->
