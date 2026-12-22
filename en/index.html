@@ -94,7 +94,6 @@
             background: var(--accent); border-radius: 8px; padding: 8px 14px;
             transition: background-color .15s ease;
         }
-        .nav-buy:hover { background: #4f57dd; }
 
         main { flex: 1; padding: 64px 0 24px; }
 
@@ -132,20 +131,11 @@
             text-decoration: none; border-radius: 10px;
             transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
         }
-        .btn:active { transform: translateY(1px); }
-        .btn-primary { background: var(--accent); color: #fff; }
-        .btn-primary:hover { background: #4f57dd; }
         .btn-quiet { color: var(--text-2); border: 1px solid var(--line-strong); }
         .btn-quiet:hover { color: var(--text); border-color: var(--text-3); }
         .btn svg { width: 16px; height: 16px; flex: none; }
         .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 22px rgba(91, 99, 230, .28); }
         @media (prefers-reduced-motion: no-preference) {
-            .btn:hover:not(:active) { transform: translateY(-1px); }
-            .btn-primary { animation: glow 3.8s ease-in-out infinite; }
-            @keyframes glow {
-                0%, 100% { box-shadow: 0 0 16px rgba(91, 99, 230, .22); }
-                50% { box-shadow: 0 0 38px rgba(91, 99, 230, .52); }
-            }
             .reveal {
                 opacity: 0; transform: translateY(20px);
                 transition: opacity .65s cubic-bezier(.2, .7, .3, 1), transform .65s cubic-bezier(.2, .7, .3, 1);
@@ -327,6 +317,39 @@
         }
         @media (max-width: 520px) {
             .meet-fab { left: 12px; bottom: 12px; padding: 10px 15px; font-size: 13px; }
+        }
+
+        /* ---- button motion: standard set ---- */
+        .btn-primary, .nav-buy {
+            position: relative;
+            background: linear-gradient(105deg, #fff0 40%, #fff6 50%, #fff0 60%) 100% 0/250% 100% no-repeat, var(--accent);
+            transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease, filter .25s ease, background-position .9s ease;
+        }
+        .btn-primary::before {
+            content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+            box-shadow: 0 0 38px rgba(91, 99, 230, .55); opacity: .4;
+        }
+        .btn-primary:hover, .nav-buy:hover {
+            background-position: 0% 0, 0 0; filter: brightness(1.14);
+            box-shadow: 0 18px 34px -10px rgba(0, 0, 0, .8), 0 0 34px 8px rgba(91, 99, 230, .6);
+        }
+        .btn-primary:active, .nav-buy:active { box-shadow: inset 0 0 0 100px rgba(255, 255, 255, .16), 0 0 20px 2px rgba(91, 99, 230, .4); }
+        .btn-quiet, .nav-cta { transition: transform .25s cubic-bezier(.2, .7, .2, 1), color .2s ease, border-color .2s ease, background-color .2s ease; }
+        .media, .price-card { transition: border-color .25s ease, box-shadow .25s ease; }
+        .media:hover, .price-card:hover { border-color: rgba(143, 149, 244, .45); box-shadow: 0 18px 40px -26px rgba(91, 99, 230, .7); }
+        @media (prefers-reduced-motion: no-preference) {
+            .btn-primary::before { animation: ctaPulse 3.8s ease-in-out infinite; }
+            @keyframes ctaPulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+            .btn-primary:hover, .nav-buy:hover { transform: translateY(-3px) scale(1.06); }
+            .btn-quiet:hover, .nav-cta:hover, .meet-fab:hover { transform: translateY(-2px) scale(1.03); }
+            .btn:active, .nav-buy:active, .nav-cta:active, .meet-fab:active { transform: translateY(0) scale(.98); }
+            h1 .hl { position: relative; border-bottom-color: transparent; }
+            h1 .hl::after {
+                content: ""; position: absolute; left: 0; right: 0; bottom: -3px;
+                border-bottom: 3px dashed var(--accent);
+                animation: hlIn .9s cubic-bezier(.2, .7, .2, 1) .6s both;
+            }
+            @keyframes hlIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
         }
     </style>
 </head>
