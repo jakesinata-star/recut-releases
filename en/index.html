@@ -8,7 +8,12 @@
         try {
             if (sessionStorage.getItem('recut-lang')) return;
             var l = (navigator.language || navigator.userLanguage || '').toLowerCase();
-            if (l.indexOf('pt') === 0) location.replace('../');
+            if (l.indexOf('pt') === 0) {
+                location.replace('../' + location.search + location.hash);
+                // medidor de visitas: quem conta e a outra pagina, com a origem verdadeira
+                window.visitaRedir = true;
+                if (document.referrer) sessionStorage.setItem('visita-ref', document.referrer);
+            }
         } catch (e) {}
     })();
     </script>
@@ -573,5 +578,6 @@
         }).catch(function () {});
     })();
     </script>
+<script defer src="https://recut-stats.pages.dev/medidor.js" data-site="recut-en"></script>
 </body>
 </html>
