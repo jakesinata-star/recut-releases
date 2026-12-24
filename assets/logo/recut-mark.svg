@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ReCut">
-  <title>ReCut</title>
-  <!-- so a marca, sem fundo: usa currentColor (branco no escuro, preto no claro) -->
-  <g fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M96 150H362V416"/>
-    <path d="M150 96V362H416"/>
-  </g>
-  <path d="M222 336V176H282a46 46 0 0 1 0 92H222M286 268L322 336" fill="none" stroke="currentColor" stroke-width="36" stroke-linejoin="miter" stroke-linecap="butt"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ReCut"><title>ReCut</title><defs><clipPath id="c0"><path d="M-600.0 -588.4L1200.0 -1243.6L1200.0 -150.6L-600.0 504.6Z"/></clipPath><clipPath id="c1"><path d="M-600.0 522.6L1200.0 -132.6L1200.0 -26.6L-600.0 628.6Z"/></clipPath><clipPath id="c2"><path d="M-600.0 646.6L1200.0 -8.6L1200.0 1056.4L-600.0 1711.6Z"/></clipPath></defs><g fill="#ffffff"><g transform="translate(22.0 -8.0)"><path clip-path="url(#c0)" fill-rule="evenodd" d="M139.0 92.0L361.0 92.0L414.3 154.0L402.5 238.0L341.0 292.0L389.0 420.0L279.0 420.0L235.3 304.0L215.3 304.0L199.0 420.0L93.0 420.0ZM233.2 176.0L297.2 176.0L309.2 190.0L305.9 214.0L289.9 228.0L225.9 228.0Z"/></g><g transform="translate(0.0 0.0)"><path clip-path="url(#c1)" fill-rule="evenodd" d="M139.0 92.0L361.0 92.0L414.3 154.0L402.5 238.0L341.0 292.0L389.0 420.0L279.0 420.0L235.3 304.0L215.3 304.0L199.0 420.0L93.0 420.0ZM233.2 176.0L297.2 176.0L309.2 190.0L305.9 214.0L289.9 228.0L225.9 228.0Z"/></g><g transform="translate(-22.0 8.0)"><path clip-path="url(#c2)" fill-rule="evenodd" d="M139.0 92.0L361.0 92.0L414.3 154.0L402.5 238.0L341.0 292.0L389.0 420.0L279.0 420.0L235.3 304.0L215.3 304.0L199.0 420.0L93.0 420.0ZM233.2 176.0L297.2 176.0L309.2 190.0L305.9 214.0L289.9 228.0L225.9 228.0Z"/></g></g></svg>
