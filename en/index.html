@@ -160,7 +160,7 @@
     // medidor de visitas: so no site publicado, para testes locais nao contarem
     if (/github\.io$/.test(location.hostname)) {
         var m = document.createElement('script');
-        m.src = 'https://recut-stats.pages.dev/medidor.js'; m.dataset.site = document.documentElement.lang === 'en' ? 'recut-en' : 'recut';
+        m.src = '../medidor.js'; m.dataset.destino = 'https://recut-stats.pages.dev/visita'; m.dataset.site = document.documentElement.lang === 'en' ? 'recut-en' : 'recut';
         document.body.appendChild(m);
     }
 })();
